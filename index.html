@@ -24,8 +24,8 @@
   <meta name="theme-color" content="#f8f7f5" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Pinyon+Script&family=Mrs+Saint+Delafield&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Pinyon+Script&family=Great+Vibes&family=Mrs+Saint+Delafield&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
   <div class="page">
@@ -36,9 +36,11 @@
     </nav>
 
     <header class="hero" id="acasa">
-      <div class="monogram" aria-hidden="true">
-        <span class="mono-a" data-initial-bride></span><span class="mono-b" data-initial-groom></span>
-      </div>
+      <svg class="monogram" viewBox="0 0 120 160" aria-hidden="true">
+        <ellipse cx="60" cy="80" rx="57" ry="77" />
+        <text x="50.1" y="76.2" data-initial-bride>M</text>
+        <text x="74.1" y="106.2" data-initial-groom>V</text>
+      </svg>
       <p class="eyebrow">Vă invităm la nunta</p>
       <h1 class="names">
         <span data-bride></span><span class="amp">&amp;</span><span data-groom></span>
@@ -154,15 +156,17 @@
     </section>
 
     <footer>
-      <div class="monogram small-mono" aria-hidden="true">
-        <span class="mono-a" data-initial-bride></span><span class="mono-b" data-initial-groom></span>
-      </div>
+      <svg class="monogram small-mono" viewBox="0 0 120 160" aria-hidden="true">
+        <ellipse cx="60" cy="80" rx="57" ry="77" />
+        <text x="50.1" y="76.2" data-initial-bride>M</text>
+        <text x="74.1" y="106.2" data-initial-groom>V</text>
+      </svg>
       <p class="foot-names"><span data-bride></span> <span class="amp">&amp;</span> <span data-groom></span></p>
       <p class="small" data-date-short></p>
     </footer>
   </div>
 
-  <script src="config.js?v=4"></script>
-  <script src="script.js?v=4"></script>
+  <script src="config.js?v=5"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
