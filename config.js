@@ -59,5 +59,5 @@ window.INVITATIE = {
 
   // Linkul Google Apps Script (vezi README, pasul 2).
   // Cât timp e gol, formularul funcționează în mod demo și nu salvează nimic.
-  rsvpUrl: "",
+  rsvpUrl: "https://script.google.com/macros/s/AKfycbz3P_a4MyIEpPThQ5OrQsl0dOzf4i7ECc3FotWgQnGSU1MvfHeWLVA1Ea2UYagnqd4Z5w/exec",
 };
