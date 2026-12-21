@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Minerva & Virgil · Invitație de nuntă</title>
+  <meta name="description" content="Vă invităm la nunta noastră. Confirmați prezența online." />
+  <meta property="og:title" content="Minerva & Virgil · Invitație de nuntă" />
+  <meta property="og:description" content="Vă invităm la nunta noastră. Confirmați prezența online." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Plicul de deschidere -->
+  <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Deschide invitația">
+    <div class="envelope-inner">
+      <div class="seal"><span data-initials></span></div>
+      <p class="envelope-hint">Atinge pentru a deschide</p>
+    </div>
+  </div>
+
+  <main id="content" hidden>
+    <section class="hero">
+      <div class="ornament">❦</div>
+      <p class="eyebrow">Împreună cu familiile noastre</p>
+      <h1 class="names"><span data-bride></span><span class="amp">&amp;</span><span data-groom></span></h1>
+      <p class="hero-date" data-date-long></p>
+      <p class="hero-message" data-message></p>
+      <a href="#rsvp" class="btn">Confirmă prezența</a>
+    </section>
+
+    <section class="countdown-section">
+      <h2>Până la marele „Da”</h2>
+      <div class="countdown" id="countdown">
+        <div><span id="cd-days">0</span><small>zile</small></div>
+        <div><span id="cd-hours">0</span><small>ore</small></div>
+        <div><span id="cd-mins">0</span><small>minute</small></div>
+        <div><span id="cd-secs">0</span><small>secunde</small></div>
+      </div>
+    </section>
+
+    <section class="family" id="family">
+      <div class="family-item" data-parents-wrap>
+        <h3>Părinții</h3>
+        <p data-parents></p>
+      </div>
+      <div class="family-item" data-godparents-wrap>
+        <h3>Nașii</h3>
+        <p data-godparents></p>
+      </div>
+    </section>
+
+    <section class="events">
+      <h2>Programul zilei</h2>
+      <div class="event-cards" id="events"></div>
+    </section>
+
+    <section class="rsvp" id="rsvp">
+      <h2>Confirmare participare</h2>
+      <p class="rsvp-intro">Vă rugăm să ne confirmați prezența până la <strong data-rsvp-deadline></strong>.</p>
+
+      <form id="rsvp-form" novalidate>
+        <label>
+          Nume și prenume
+          <input type="text" name="nume" required autocomplete="name" placeholder="ex. Maria Popescu" />
+        </label>
+
+        <fieldset class="choice">
+          <legend>Veți participa?</legend>
+          <label class="pill"><input type="radio" name="participare" value="Da" required /> <span>Da, cu drag</span></label>
+          <label class="pill"><input type="radio" name="participare" value="Nu" /> <span>Din păcate, nu</span></label>
+        </fieldset>
+
+        <div class="if-yes">
+          <div class="row">
+            <label>
+              Număr adulți
+              <input type="number" name="adulti" min="1" max="10" value="1" />
+            </label>
+            <label>
+              Număr copii
+              <input type="number" name="copii" min="0" max="10" value="0" />
+            </label>
+          </div>
+          <label>
+            Nume însoțitori (opțional)
+            <input type="text" name="insotitori" placeholder="ex. Ion Popescu" />
+          </label>
+          <label>
+            Preferințe meniu
+            <select name="meniu">
+              <option value="Standard">Standard</option>
+              <option value="Vegetarian">Vegetarian</option>
+              <option value="Vegan">Vegan</option>
+              <option value="De post">De post</option>
+            </select>
+          </label>
+          <label>
+            Cazare necesară?
+            <select name="cazare">
+              <option value="Nu">Nu</option>
+              <option value="Da">Da</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Telefon (opțional)
+          <input type="tel" name="telefon" autocomplete="tel" />
+        </label>
+        <label>
+          Un mesaj pentru miri (opțional)
+          <textarea name="mesaj" rows="3"></textarea>
+        </label>
+
+        <!-- câmp ascuns anti-spam -->
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" />
+
+        <button type="submit" class="btn">Trimite confirmarea</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <footer>
+      <p class="sign"><span data-bride></span> &amp; <span data-groom></span></p>
+      <p class="small" data-date-short></p>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
