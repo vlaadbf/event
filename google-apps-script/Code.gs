@@ -43,7 +43,7 @@ function getSheet_() {
   if (!sheet) sheet = ss.insertSheet(SHEET_NAME);
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(HEADERS);
-    sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold").setBackground("#e8dcc4");
+    sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold").setBackground("#e9e8e6");
     sheet.setFrozenRows(1);
   }
   return sheet;

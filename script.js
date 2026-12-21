@@ -6,21 +6,36 @@
 
   // ---------- Completează textele din config ----------
   const date = new Date(C.data);
-  const dataLunga = date.toLocaleDateString("ro-RO", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const dataLunga = date.toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" });
   const dataScurta = date.toLocaleDateString("ro-RO", { day: "2-digit", month: "2-digit", year: "numeric" });
 
   setAll("[data-bride]", C.mireasa);
   setAll("[data-groom]", C.mire);
-  setAll("[data-initials]", C.mireasa[0] + "&" + C.mire[0]);
+  setAll("[data-initial-bride]", C.mireasa[0]);
+  setAll("[data-initial-groom]", C.mire[0]);
+  setAll("[data-city]", C.oras || "");
   setAll("[data-date-long]", dataLunga);
   setAll("[data-date-short]", dataScurta.replace(/\//g, "."));
   setAll("[data-message]", C.mesaj);
   setAll("[data-rsvp-deadline]", C.rsvpPanaLa);
   document.title = `${C.mireasa} & ${C.mire} · Invitație de nuntă`;
 
-  if (C.parinti) setAll("[data-parents]", C.parinti); else $("[data-parents-wrap]").remove();
-  if (C.nasi) setAll("[data-godparents]", C.nasi); else $("[data-godparents-wrap]").remove();
-  if (!C.parinti && !C.nasi) $("#family").remove();
+  // fiecare familie pe rândul ei
+  const fillFamily = (sel, wrap, list) => {
+    list = [].concat(list || []).filter(Boolean);
+    if (!list.length) return $(wrap).remove(), false;
+    const box = $(sel);
+    list.forEach((name) => {
+      const line = document.createElement("span");
+      line.className = "family-line";
+      line.textContent = name;
+      box.appendChild(line);
+    });
+    return true;
+  };
+  const areParinti = fillFamily("[data-parents]", "[data-parents-wrap]", C.parinti);
+  const areNasi = fillFamily("[data-godparents]", "[data-godparents-wrap]", C.nasi);
+  if (!areParinti && !areNasi) $("#family").remove();
 
   const evBox = $("#events");
   C.evenimente.forEach((ev) => {
@@ -40,16 +55,24 @@
     evBox.appendChild(card);
   });
 
-  // ---------- Plic ----------
-  const env = $("#envelope");
-  const content = $("#content");
-  const open = () => {
-    content.hidden = false;
-    env.classList.add("open");
-    setTimeout(() => env.remove(), 1000);
+  // ---------- Fotografii ----------
+  const img = (src, alt) => {
+    const el = document.createElement("img");
+    el.src = src; el.alt = alt; el.loading = "lazy";
+    return el;
   };
-  env.addEventListener("click", open);
-  env.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && open());
+  const gallery = $("#gallery");
+  if (C.galerie && C.galerie.length) {
+    C.galerie.forEach((src) => gallery.appendChild(img(src, `${C.mireasa} și ${C.mire}`)));
+  } else gallery.remove();
+
+  if (C.povesteFoto) $("#story-photo").appendChild(img(C.povesteFoto, `${C.mireasa} și ${C.mire}`));
+  else $("#story-photo").remove();
+
+  const storyText = $("#story-text");
+  if (C.poveste && C.poveste.length) {
+    C.poveste.forEach((t) => { const p = document.createElement("p"); p.textContent = t; storyText.appendChild(p); });
+  } else $("#story").remove();
 
   // ---------- Countdown ----------
   const pad = (n) => String(n).padStart(2, "0");
@@ -68,7 +91,7 @@
   setInterval(tick, 1000);
 
   // ---------- Animații la scroll ----------
-  document.querySelectorAll("section:not(.hero) > h2, .family-item, .countdown, form").forEach((el) => el.classList.add("reveal"));
+  document.querySelectorAll("section > .title, .welcome-text, .signature, .story-photo, .story-body, .family-item, .countdown, form").forEach((el) => el.classList.add("reveal"));
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => e.isIntersecting && (e.target.classList.add("visible"), io.unobserve(e.target)));
   }, { threshold: 0.15 });

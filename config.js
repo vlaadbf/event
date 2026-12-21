@@ -6,31 +6,51 @@ window.INVITATIE = {
   mire: "Virgil",
 
   // Data și ora evenimentului principal (format: AAAA-LL-ZZTHH:MM)
-  data: "2027-06-12T16:00",
+  data: "2027-05-22T16:00",
 
-  // Textul de pe prima pagină
+  // Orașul (apare sub dată, pe prima pagină)
+  oras: "Întorsura Buzăului",
+
+  // Textul de bun venit („O sărbătoare ne așteaptă…”)
   mesaj:
-    "Cu inimile pline de bucurie, vă invităm să fiți alături de noi în ziua în care ne unim destinele.",
+    "Bine ați venit! Ne bucurăm din suflet că sunteți aici, în timp ce ne pregătim pentru una dintre cele mai frumoase zile din viața noastră. Aici găsiți toate detaliile despre nuntă, iar mai jos ne puteți confirma prezența. Vă mulțumim pentru dragostea și sprijinul vostru și abia așteptăm să sărbătorim împreună această zi de neuitat.",
 
-  // Nașii și părinții (lasă gol "" dacă nu vrei să apară)
-  nasi: "Ana & Mihai Popescu",
-  parinti: "Familiile Ionescu & Georgescu",
+  // „Povestea noastră”: fiecare element e un paragraf
+  poveste: [
+    "Ne-am cunoscut într-o seară de vară, prin prieteni comuni, fără să bănuim că o simplă conversație avea să schimbe totul. Ce a început cu râsete și plimbări lungi s-a transformat într-o iubire construită pe prietenie, încredere și nenumărate aventuri.",
+    "De-a lungul anilor am sărbătorit împreună momentele importante, am descoperit locuri noi și ne-am sprijinit necondiționat. Fie că explorăm orășele pitorești, fie că ne bucurăm de dimineți liniștite, am găsit mereu acasă unul în celălalt.",
+    "Acum, înconjurați de oamenii pe care îi iubim cel mai mult, suntem nerăbdători să începem următorul capitol și să sărbătorim povestea care ne-a adus aici.",
+  ],
+
+  // Fotografii (se afișează alb-negru). Pune pozele voastre în folderul
+  // images/ și scrie aici căile, de ex. "images/poza1.jpg".
+  // galerie = cele 3 poze de sub nume; povesteFoto = poza de lângă poveste.
+  galerie: [
+    "images/foto1.jpg",
+    "images/foto2.jpg",
+    "images/foto3.jpg",
+  ],
+  povesteFoto: "images/foto4.jpg",
+
+  // Nașii și părinții: fiecare familie pe rândul ei (lasă [] dacă nu vrei să apară)
+  nasi: ["Diana & Adrian Todor"],
+  parinti: ["Adriana & Ștefan Cioiu", "Carmen & Nicu Neagoe"],
 
   // Momentele zilei
   evenimente: [
     {
       titlu: "Cununia religioasă",
       ora: "16:00",
-      loc: "Biserica Sfântul Nicolae",
-      adresa: "Strada Exemplu 1, București",
-      harta: "https://maps.google.com/?q=Biserica+Sfantul+Nicolae+Bucuresti",
+      loc: "Catedrala Ortodoxă „Sfânta Treime”",
+      adresa: "Întorsura Buzăului, jud. Covasna",
+      harta: "https://www.google.com/maps/search/?api=1&query=Catedrala+Ortodoxa+Sfanta+Treime+Intorsura+Buzaului",
     },
     {
       titlu: "Petrecerea",
       ora: "19:00",
-      loc: "Restaurant Exemplu",
-      adresa: "Bulevardul Exemplu 10, București",
-      harta: "https://maps.google.com/?q=Bucuresti",
+      loc: "Salon Noblesse",
+      adresa: "Barcani, jud. Covasna",
+      harta: "https://www.google.com/maps/search/?api=1&query=Salon+Noblesse+Barcani",
     },
   ],
 
